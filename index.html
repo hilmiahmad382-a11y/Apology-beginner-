@@ -1,127 +1,406 @@
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About My Family - Writing Exercise</title>
+<title>Apologizing & Forgiving - Beginner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
 body{
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-    background:#f4f6f9;
+    font-family:'Poppins', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#74ebd5,#9face6);
 }
 
 .container{
+    max-width:900px;
+    margin:40px auto;
     background:white;
     padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
+    border-radius:15px;
 }
 
-h1,h2{
-    color:#2c3e50;
-}
-
-textarea{
-    width:100%;
-    min-height:120px;
-    padding:10px;
-    margin-top:10px;
-}
+h1{text-align:center;}
 
 input{
-    padding:8px;
-    margin:5px;
+    width:100%;
+    padding:10px;
+    margin:5px 0 10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* QUESTION STYLE */
+.question{
+    background:#f8f9ff;
+    padding:15px;
+    margin-bottom:15px;
+    border-left:6px solid #6c63ff;
+    border-radius:10px;
+}
+
+/* CLICKABLE OPTIONS */
+.option{
+    display:block;
+    padding:10px;
+    margin:6px 0;
+    border:2px solid #ddd;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.2s;
+    background:white;
+}
+
+.option:hover{
+    border-color:#6c63ff;
+    transform:scale(1.02);
+}
+
+.option.selected{
+    background:#6c63ff;
+    color:white;
+    border-color:#6c63ff;
 }
 
 button{
-    background:#3498db;
+    width:100%;
+    padding:12px;
+    background:#6c63ff;
     color:white;
     border:none;
-    padding:12px 20px;
-    border-radius:5px;
+    border-radius:10px;
+    font-size:16px;
     cursor:pointer;
 }
 
-button:hover{
-    background:#2980b9;
+/* RESULT */
+.result{
+    margin-top:15px;
+    padding:15px;
+    background:#eaffea;
+    border-left:6px solid #2ecc71;
+    border-radius:10px;
 }
 
-.correct{
-    color:green;
-    font-weight:bold;
+/* POPUP */
+#popup{
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
 }
 
-.wrong{
-    color:red;
-    font-weight:bold;
+.popup-content{
+    background:white;
+    padding:20px;
+    width:85%;
+    max-width:650px;
+    border-radius:12px;
+    max-height:80%;
+    overflow-y:auto;
+}
+
+.close-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    float:right;
+    border-radius:8px;
+    cursor:pointer;
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<hr>
+<h1>🌟 Apologizing & Forgiving - Beginner</h1>
+<p style="text-align:center;">Topic: Apologizing and Forgiving</p>
 
-<h2>Part A: Fill in the blanks</h2>
+<input id="name" placeholder="Name">
+<input id="class" placeholder="Class">
 
-<p>1. Kelly lives in
-<input id="q1"></p>
+<!-- QUESTIONS -->
+<div class="question">
+1. 'I am _____ for breaking your glass.'
+<div class="option" onclick="selectAnswer('q1','a',this)">A. happy</div>
+<div class="option" onclick="selectAnswer('q1','b',this)">B. sorry</div>
+<div class="option" onclick="selectAnswer('q1','c',this)">C. thank you</div>
+<div class="option" onclick="selectAnswer('q1','d',this)">D. good</div>
+</div>
 
-<p>2. Kelly's mother's name is
-<input id="q2"></p>
+<div class="question">
+2. A: 'I am sorry I am late.' B: '_____' 
+<div class="option" onclick="selectAnswer('q2','a',this)">A. It's okay</div>
+<div class="option" onclick="selectAnswer('q2','b',this)">B. You're welcome</div>
+<div class="option" onclick="selectAnswer('q2','c',this)">C. Thank you</div>
+<div class="option" onclick="selectAnswer('q2','d',this)">D. Good morning</div>
+</div>
 
-<p>3. Kelly's father works in a
-<input id="q3"></p>
+<div class="question">
+3. When you make a mistake, you should say...
+<div class="option" onclick="selectAnswer('q3','a',this)">A. Thank you</div>
+<div class="option" onclick="selectAnswer('q3','b',this)">B. I am sorry</div>
+<div class="option" onclick="selectAnswer('q3','c',this)">C. Excuse me</div>
+<div class="option" onclick="selectAnswer('q3','d',this)">D. Goodbye</div>
+</div>
 
-<p>4. Kelly's sister loves listening to
-<input id="q4"></p>
+<div class="question">
+4. A: 'Sorry I lost your pen.' B: 'No _____, I have another one.'
+<div class="option" onclick="selectAnswer('q4','a',this)">A. problem</div>
+<div class="option" onclick="selectAnswer('q4','b',this)">B. thank you</div>
+<div class="option" onclick="selectAnswer('q4','c',this)">C. good</div>
+<div class="option" onclick="selectAnswer('q4','d',this)">D. sorry</div>
+</div>
 
-<p>5. Brandy is a pet
-<input id="q5"></p>
+<div class="question">
+5. 'Forgive me' means...
+<div class="option" onclick="selectAnswer('q5','a',this)">A. Maafkan saya</div>
+<div class="option" onclick="selectAnswer('q5','b',this)">B. Tolong saya</div>
+<div class="option" onclick="selectAnswer('q5','c',this)">C. Terima kasih</div>
+<div class="option" onclick="selectAnswer('q5','d',this)">D. Permisi</div>
+</div>
 
-<button onclick="checkAnswers()">Check Answers</button>
+<div class="question">
+6. You accidentally step on someone's foot. You say:
+<div class="option" onclick="selectAnswer('q6','a',this)">A. Ouch, I am sorry</div>
+<div class="option" onclick="selectAnswer('q6','b',this)">B. Thank you</div>
+<div class="option" onclick="selectAnswer('q6','c',this)">C. You are welcome</div>
+<div class="option" onclick="selectAnswer('q6','d',this)">D. Stop it</div>
+</div>
 
-<p id="result"></p>
+<div class="question">
+7. 'Maafkan saya' in English is...
+<div class="option" onclick="selectAnswer('q7','a',this)">A. Help me</div>
+<div class="option" onclick="selectAnswer('q7','b',this)">B. I am sorry / Forgive me</div>
+<div class="option" onclick="selectAnswer('q7','c',this)">C. Excuse me</div>
+<div class="option" onclick="selectAnswer('q7','d',this)">D. Thank you</div>
+</div>
 
-<hr>
+<div class="question">
+8. A: 'Sorry I broke your ruler.' B: '_____' 
+<div class="option" onclick="selectAnswer('q8','a',this)">A. I am happy</div>
+<div class="option" onclick="selectAnswer('q8','b',this)">B. It's okay</div>
+<div class="option" onclick="selectAnswer('q8','c',this)">C. Yes please</div>
+<div class="option" onclick="selectAnswer('q8','d',this)">D. Good job</div>
+</div>
 
-<h2>Part B: Write About Your Family</h2>
+<div class="question">
+9. We say 'I am sorry' when we...
+<div class="option" onclick="selectAnswer('q9','a',this)">A. Make a mistake</div>
+<div class="option" onclick="selectAnswer('q9','b',this)">B. Get a gift</div>
+<div class="option" onclick="selectAnswer('q9','c',this)">C. Meet someone</div>
+<div class="option" onclick="selectAnswer('q9','d',this)">D. Need help</div>
+</div>
 
-<p>Write 5–8 sentences about your family.</p>
+<div class="question">
+10. A: 'I am late.' B: '_____, please sit down.'
+<div class="option" onclick="selectAnswer('q10','a',this)">A. No problem</div>
+<div class="option" onclick="selectAnswer('q10','b',this)">B. I am sorry</div>
+<div class="option" onclick="selectAnswer('q10','c',this)">C. Excuse me</div>
+<div class="option" onclick="selectAnswer('q10','d',this)">D. Goodbye</div>
+</div>
 
-<textarea placeholder="My name is..."></textarea>
+
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+
+<div class="result" id="result"></div>
+
+<h2>🏆 Global Online Leaderboard</h2>
+<table border="1" width="100%">
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Class</th>
+<th>Score</th>
+<th>Time</th>
+</tr>
+<tbody id="ranking">
+<tr><td colspan='5' style='text-align:center;'>Loading Leaderboard... 🌍</td></tr>
+</tbody>
+</table>
 
 </div>
 
+<!-- POPUP -->
+<div id="popup">
+<div class="popup-content">
+<button class="close-btn" onclick="closePopup()">X</button>
+<h2>📘 Explanations</h2>
+<div id="explanations"></div>
+</div>
+</div>
+
 <script>
-function checkAnswers(){
 
-let score = 0;
-
+// ANSWERS
 const answers = {
-q1:"california",
-q2:"carmen",
-q3:"bank",
-q4:"music",
-q5:"dog"
+q1:"b", q2:"a", q3:"b", q4:"a", q5:"a", q6:"a", q7:"b", q8:"b", q9:"a", q10:"a"
 };
 
-for(let id in answers){
-let user = document.getElementById(id).value.trim().toLowerCase();
+// EXPLANATIONS
+const explanations = {
+q1:"I am sorry = Saya minta maaf.",
+q2:"It's okay = Tidak apa-apa (memaafkan).",
+q3:"Jika berbuat salah, kita harus meminta maaf.",
+q4:"No problem = Tidak masalah.",
+q5:"Forgive me = Maafkan saya.",
+q6:"Segera meminta maaf jika tidak sengaja menyakiti seseorang.",
+q7:"Bentuk permintaan maaf.",
+q8:"Menerima permintaan maaf dengan 'It's okay'.",
+q9:"Digunakan ketika kita melakukan kesalahan.",
+q10:"No problem menunjukkan bahwa keterlambatan itu dimaafkan."
+};
 
-if(user === answers[id]){
-score++;
-}
+// YOUR GOOGLE SHEETS SCRIPT URL
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxa7PgK5zJe0OegGhpNzr6wC6wgPMRLADYKasm5JIIyBcF7GzPe5jBxZmm9tKZtf9Q/exec";
+
+// SELECTED ANSWERS
+let selectedAnswers = {};
+
+function selectAnswer(q, ans, el){
+    selectedAnswers[q] = ans;
+    let options = el.parentNode.querySelectorAll(".option");
+    options.forEach(o => o.classList.remove("selected"));
+    el.classList.add("selected");
 }
 
-document.getElementById("result").innerHTML =
-"You got " + score + " out of 5 correct!";
+// SOUND
+const correctSound = new Audio("https://www.soundjay.com/buttons/sounds/button-4.mp3");
+const wrongSound = new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp3");
+
+function submitQuiz(){
+    let name = document.getElementById("name").value;
+    let cls = document.getElementById("class").value;
+
+    if (!name || !cls) {
+        alert("Please fill in your Name and Class before submitting!");
+        return;
+    }
+
+    let score = 0;
+    let output = "";
+
+    for(let i=1;i<=10;i++){
+        if(selectedAnswers["q"+i] === answers["q"+i]){
+            score++;
+            correctSound.play();
+            output += `<p>✔ Q${i}: Correct - ${explanations["q"+i]}</p>`;
+        }else{
+            wrongSound.play();
+            output += `<p>❌ Q${i}: Wrong - ${explanations["q"+i]}</p>`;
+        }
+    }
+
+    let time = new Date().toLocaleString();
+
+    // UPDATE TAMPILAN RESULT
+    document.getElementById("result").innerHTML = `
+    <h3>🎯 Result</h3>
+    Name: ${name}<br>
+    Class: ${cls}<br>
+    Score: ${score}/10<br>
+    Time: ${time}<br>
+    <span id="save-status" style="color: #f39c12; font-weight: bold; margin-top:10px; display:inline-block;">🔄 Saving your score globally...</span>
+    `;
+
+    showPopup(output);
+
+    let dataToSave = {
+        quizType: "apology_beginner", 
+        name: name,
+        class: cls,
+        score: score,
+        time: time
+    };
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain" 
+        },
+        body: JSON.stringify(dataToSave)
+    })
+    .then(response => response.json())
+    .then(data => {
+        let statusEl = document.getElementById("save-status");
+        if(data.result === "success") {
+            statusEl.innerHTML = "✔️ Score saved globally!";
+            statusEl.style.color = "#2ecc71";
+            loadRanking();
+        } else {
+            statusEl.innerHTML = "❌ Failed to save score.";
+            statusEl.style.color = "red";
+        }
+    })
+    .catch(error => {
+        let statusEl = document.getElementById("save-status");
+        statusEl.innerHTML = "❌ Error connecting to server.";
+        statusEl.style.color = "red";
+        console.error("Fetch error:", error);
+    });
 }
+
+// FETCH GLOBAL LEADERBOARD FROM GOOGLE SHEETS
+function loadRanking(){
+    let table = document.getElementById("ranking");
+    table.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Loading Leaderboard... 🌍</td></tr>";
+
+    fetch(SCRIPT_URL + "?quizType=apology_beginner")
+    .then(response => response.json())
+    .then(data => {
+        if(data.result === "success") {
+            table.innerHTML = "";
+            let ranking = data.data;
+            
+            if(ranking.length === 0) {
+                table.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No scores yet. Be the first!</td></tr>";
+                return;
+            }
+
+            ranking.forEach((r,index)=>{
+                let badge = "";
+                if(index===0) badge="🥇 GOLD";
+                else if(index===1) badge="🥈 SILVER";
+                else if(index===2) badge="🥉 BRONZE";
+                else badge="—";
+
+                table.innerHTML += `
+                <tr>
+                <td>${badge}</td>
+                <td>${r.name}</td>
+                <td>${r.class}</td>
+                <td>${r.score}</td>
+                <td>${r.time}</td>
+                </tr>`;
+            });
+        } else {
+            table.innerHTML = "<tr><td colspan='5' style='text-align:center;color:red;'>Failed to load scores.</td></tr>";
+        }
+    })
+    .catch(error => {
+        table.innerHTML = "<tr><td colspan='5' style='text-align:center;color:red;'>Error fetching leaderboard.</td></tr>";
+        console.error("Leaderboard fetch error:", error);
+    });
+}
+
+function showPopup(html){
+    document.getElementById("explanations").innerHTML = html;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+loadRanking();
+
 </script>
 
 </body>
